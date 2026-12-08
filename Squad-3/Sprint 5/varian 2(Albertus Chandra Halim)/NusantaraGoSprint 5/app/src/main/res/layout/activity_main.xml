@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ng_bg"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_panel_dark"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="NusantaraGo"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Tour Package Builder — rakit paket wisata open/private trip dengan rekomendasi SPK."
+            android:textColor="@color/ng_on_dark2"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Panel SPK -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="PANEL SPK"
+                android:textColor="@color/ng_ink2"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSegBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tag_green"
+                android:paddingLeft="10dp"
+                android:paddingTop="3dp"
+                android:paddingRight="10dp"
+                android:paddingBottom="3dp"
+                android:text="—"
+                android:textColor="@color/ng_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSegWhy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textSize="13sp"
+            android:textColor="@color/ng_ink2" />
+
+        <TextView
+            android:id="@+id/tvPanelToggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:clickable="true"
+            android:paddingTop="10dp"
+            android:paddingBottom="6dp"
+            android:text="Lihat detail ▼"
+            android:textColor="@color/ng_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/panelDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvPanelRows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:lineSpacingMultiplier="1.25"
+            android:textSize="13sp"
+            android:textColor="@color/ng_ink" />
+
+        <TextView
+            android:id="@+id/tvEstPer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Rp0"
+            android:textColor="@color/ng_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvEstPerSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ng_ink2"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:id="@+id/budgetMeter"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:max="100"
+            android:progress="0" />
+
+        <TextView
+            android:id="@+id/tvBudgetState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="13sp"
+            android:textColor="@color/ng_ink" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Progress langkah -->
+    <TextView
+        android:id="@+id/tvStepLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:textColor="@color/ng_ink"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <ProgressBar
+        android:id="@+id/stepProgress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:max="8"
+        android:progress="1" />
+
+    <!-- Isi langkah -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- STEP 1 -->
+            <LinearLayout
+                android:id="@+id/step1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/WizKicker" android:text="LANGKAH 1 DARI 8" />
+                <TextView style="@style/WizTitle" android:text="Mau trip seperti apa?" />
+                <TextView style="@style/WizLede" android:text="Jenis trip menentukan cara biaya dibagi dan seberapa bebas jadwalmu diatur." />
+                <LinearLayout android:id="@+id/tripChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- STEP 2 -->
+            <LinearLayout
+                android:id="@+id/step2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/WizKicker" android:text="LANGKAH 2 DARI 8" />
+                <TextView style="@style/WizTitle" android:text="Pilih destinasi" />
+                <TextView style="@style/WizLede" android:text="Harga paket dasar per hari — sudah termasuk tiket destinasi utama dan operasional dasar di lokasi." />
+                <LinearLayout android:id="@+id/destChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- STEP 3 -->
+            <LinearLayout
+                android:id="@+id/step3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/WizKicker" android:text="LANGKAH 3 DARI 8" />
+                <TextView style="@style/WizTitle" android:text="Berapa hari &amp; berapa orang?" />
+
+                <TextView style="@style/WizLabel" android:id="@+id/tvDaysVal" android:text="Durasi: 3 hari" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:id="@+id/btnDaysMinus" style="@style/WizStepBtn" android:text="−" />
+                    <SeekBar android:id="@+id/seekDays" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="13" android:progress="2" />
+                    <TextView android:id="@+id/btnDaysPlus" style="@style/WizStepBtn" android:text="+" />
+                </LinearLayout>
+
+                <TextView style="@style/WizLabel" android:id="@+id/tvPaxVal" android:text="Peserta: 2 orang" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:id="@+id/btnPaxMinus" style="@style/WizStepBtn" android:text="−" />
+                    <SeekBar android:id="@+id/seekPax" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="29" android:progress="1" />
+                    <TextView android:id="@+id/btnPaxPlus" style="@style/WizStepBtn" android:text="+" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvDaysNote" style="@style/WizNote" />
+            </LinearLayout>
+
+            <!-- STEP 4 -->
+            <LinearLayout
+                android:id="@+id/step4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/WizKicker" android:text="LANGKAH 4 DARI 8" />
+                <TextView style="@style/WizTitle" android:text="Budget per orang" />
+                <TextView style="@style/WizLede" android:text="Geser untuk menentukan budget acuan per orang. Sistem memakai angka ini untuk mendeteksi segmen dan menilai kelayakan paketmu." />
+
+                <TextView style="@style/WizLabel" android:id="@+id/tvBudgetVal" android:text="Rp5.000.000" />
+                <SeekBar android:id="@+id/seekBudget" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="56" android:progress="16" />
+                <LinearLayout android:id="@+id/budgetChips" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal" />
+                <TextView android:id="@+id/tvBudgetNote" style="@style/WizNote" />
+            </LinearLayout>
+
+            <!-- STEP 5 -->
+            <LinearLayout
+                android:id="@+id/step5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/WizKicker" android:text="LANGKAH 5 DARI 8" />
+                <TextView style="@style/WizTitle" android:text="Pilih kelas penginapan" />
+                <TextView style="@style/WizLede" android:text="Harga per orang per malam. Pilihan bertanda “Cenderung Private” hampir selalu dipesan sebagai Private Trip di data — sistem akan mengingatkanmu bila kamu memadukannya dengan Open Trip." />
+                <LinearLayout android:id="@+id/hotelChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/hotelAlert" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/homestayPanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- STEP 6 -->
+            <LinearLayout
+                android:id="@+id/step6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/WizKicker" android:text="LANGKAH 6 DARI 8" />
+                <TextView style="@style/WizTitle" android:text="Pilih transportasi selama trip" />
+                <TextView style="@style/WizLede" android:text="Harga per orang per hari. Untuk Open Trip, biaya transportasi dibagi antar peserta gabungan sehingga ada potongan berbagi 20%." />
+                <LinearLayout android:id="@+id/transportChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/transportAlert" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- STEP 7 -->
+            <LinearLayout
+                android:id="@+id/step7"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/WizKicker" android:text="LANGKAH 7 DARI 8" />
+                <TextView style="@style/WizTitle" android:text="Layanan tambahan" />
+                <TextView style="@style/WizLede" android:text="Centang layanan yang mau dimasukkan ke paket. Sebagian sudah dipilih otomatis mengikuti segmenmu." />
+                <TextView android:id="@+id/tvAutoNote" style="@style/WizNote" />
+                <LinearLayout android:id="@+id/serviceChoices" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/bundleAlert" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- STEP 8 -->
+            <LinearLayout
+                android:id="@+id/step8"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/WizKicker" android:text="LANGKAH 8 DARI 8" />
+                <TextView style="@style/WizTitle" android:text="Ringkasan paketmu" />
+                <LinearLayout android:id="@+id/summaryContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/tvStepErr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/ng_bad_ink"
+        android:textSize="13sp" />
+
+    <!-- Navigasi -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_ghost"
+            android:text="← Kembali"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/btnNext"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="2"
+            android:background="@drawable/bg_btn_primary"
+            android:text="Lanjut →"
+            android:textColor="@color/white" />
+    </LinearLayout>
+
+</LinearLayout>
