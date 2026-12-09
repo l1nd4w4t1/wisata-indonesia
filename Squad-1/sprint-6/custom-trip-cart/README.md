@@ -5,26 +5,26 @@ Folder ini berisi dokumentasi sprint. Panduan pemakaian kode ada di `apps/mobile
 
 ## Pembagian
 
-| Bagian          | Pemegang | Isi                                                                                                                                                                                                                               |
-| --------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Logika dan data | Linda    | Proyek Flutter, model `CartItem`, `CartController` (tambah, ubah jumlah dan tanggal, hapus, total harga, validasi kapasitas, simpan lokal), klien API `TripApi` (nearby destinasi nyata, sisanya tiruan), unit test, README setup |
-| Tampilan        | Oda      | [ODA: isi, misalnya layar pilih destinasi, penginapan dan kendaraan terdekat, keranjang, ringkasan checkout, navigasi, widget test]                                                                                               |
+| Bagian          | Pemegang | Isi                                                                                                                                                                                                                                                 |
+| --------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Logika dan data | Linda    | Proyek Flutter, model `CartItem`, `CartController` (tambah, ubah jumlah dan tanggal, hapus, total harga, validasi kapasitas, simpan lokal), klien API TripApi (nearby, pencarian, dan proximity bertipe; pemesanan tiruan), unit test, README setup |
+| Tampilan        | Oda      | [ODA: isi, misalnya layar pilih destinasi, penginapan dan kendaraan terdekat, keranjang, ringkasan checkout, navigasi, widget test]                                                                                                                 |
 
 ## Status
 
-| Hal                                                  | Status                        |
-| ---------------------------------------------------- | ----------------------------- | --------------------------------------------------------- |
-| `CartController` dan `CartItem`                      | Selesai, sudah di `main`      |
-| `nearbyDestinations` (`/api/v1/destinations/nearby`) | Nyata                         |
-| `searchDestinations` (`/api/v1/destinations/search`) | Klien sesuai kontrak Sprint 4 |
-| `proximity` (`/api/v1/destinations/{id               | slug}/proximity`)             | Klien sesuai kontrak #21, server belum di `main` (tiruan) |
-| `createBooking`                                      | Tiruan, belum ada endpoint    |
-| Layar [ODA: status]                                  | [ODA: isi]                    |
+| Hal                                                                         | Status                                                    |
+| --------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `CartController` dan `CartItem`                                             | Selesai, sudah di `main`                                  |
+| `nearbyDestinations` (`/api/v1/destinations/nearby`)                        | Nyata                                                     |
+| `searchDestinations` (`/api/v1/destinations/search`)                        | Klien sesuai kontrak Sprint 4                             |
+| `proximity` (`/api/v1/destinations/{id               atau slug}/proximity`) | Klien sesuai kontrak #21, server belum di `main` (tiruan) |
+| `createBooking`                                                             | Tiruan, belum ada endpoint                                |
+| Layar [ODA: status]                                                         | [ODA: isi]                                                |
 
 ## Dokumen
 
 - [`docs/komentar_issue_26.md`](docs/komentar_issue_26.md): ringkasan untuk issue #26
-- [`docs/skrip_demo.md`](docs/skrip_demo.md): skenario demo PO tanggal 15 Des 2026
+- [`docs/skrip_demo.md`](docs/skrip_demo.md)
 
 ## Batasan yang diketahui
 
