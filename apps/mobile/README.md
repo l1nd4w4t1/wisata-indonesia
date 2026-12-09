@@ -90,18 +90,18 @@ final TripApi api = MockTripApi();
 final destinasi = await api.nearbyDestinations(-7.7889, 110.3633, radiusM: 5000, limit: 20);
 ```
 
-| Fungsi                                           | Status                                                                       |
-| ------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `nearbyDestinations(lat, lng, {radiusM, limit})` | Nyata (`/api/v1/destinations/nearby`) dan tiruan                             |
-| `nearbyStays(lat, lng)`                          | Tiruan saja; `HttpTripApi` melempar `NOT_AVAILABLE` sampai endpoint #21 siap |
-| `nearbyTransport(lat, lng)`                      | Tiruan saja; sama seperti di atas                                            |
-| `createBooking(items)`                           | Tiruan saja (kode `NGO-MOCK-0001`)                                           |
+| Fungsi                                                                        | Status                                                                              |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `nearbyDestinations(lat, lng, {radiusM, limit})`                              | Klien nyata (`/api/v1/destinations/nearby`) dan tiruan                              |
+| `searchDestinations(query, {page, limit, onlyWithPackages})`                  | Klien nyata (`/api/v1/destinations/search`) dan tiruan; hasil memuat paket dan skor |
+| `proximity(idOrSlug, {radiusM, limit, type, accommodationType, vehicleType})` | Klien sesuai kontrak #21 dan tiruan; server belum di `main`                         |
+| `createBooking(items)`                                                        | Tiruan saja (kode `NGO-MOCK-0001`)                                                  |
 
 Kesalahan dari server dilempar sebagai `TripApiException` (punya `code` dan `message`), jadi layar cukup menangkapnya dan menampilkan pesannya.
 
 ### Catatan
 
-- Hasil `nearbyDestinations` **tidak membawa harga**. Harga untuk `CartItem.unitPrice` harus diambil dari sumber lain (data tiket atau paket).
+- Hasil `nearbyDestinations` **tidak membawa harga**.Hasil nearbyDestinations tidak membawa harga. Harga paket ada di hasil pencarian (base_price), harga penginapan dan kendaraan ada di hasil proximity (min_price, base_price).
 - Data penginapan dan kendaraan di `MockTripApi` hanya contoh bentuk, berisi `id`, `name`, `price`, dan `capacity`. Sesuaikan setelah respons endpoint #21 disepakati. Nilai `capacity` untuk `CartItem` diisi dari data ini.
 - Tanggal yang sudah lewat ditolak, dengan hari ini dihitung dari jam perangkat.
 - Jalankan tes: `flutter test` dari folder `apps/mobile`.
