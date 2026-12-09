@@ -26,36 +26,48 @@ Catatan: klien API untuk destinasi terdekat sudah tersedia. Panggilan penginapan
 | `lib/data/repositories/trip_api.dart`                   | Antarmuka API dan `TripApiException`                            |
 | `lib/data/repositories/mock_trip_api.dart`              | Data tiruan untuk layar dan demo                                |
 | `lib/data/repositories/http_trip_api.dart`              | Klien API yang sebenarnya                                       |
-| `test/cart_controller_test.dart`                        | Unit test keranjang                                             |
+| `test/`                                                 | Unit test keranjang                                             |
 
 ### Keranjang (`CartController`)
 
 `CartController` adalah `ChangeNotifier`. Panggil `load()` sekali saat layar mulai, supaya keranjang yang tersimpan ikut terbaca.
 
-| Kebutuhan layar             | Fungsi atau properti                                           |
-| --------------------------- | -------------------------------------------------------------- |
-| Muat keranjang tersimpan    | `await load()`                                                 |
-| Tambah item                 | `await add(item)`; kalau `key` sama, jumlahnya ditambah        |
-| Ubah jumlah                 | `await updateQuantity(key, jumlah)`; jumlah ≤ 0 menghapus item |
-| Hapus item                  | `await remove(key)`                                            |
-| Kosongkan keranjang         | `await clear()`                                                |
-| Daftar item                 | `items` (tidak bisa diubah langsung)                           |
-| Keranjang kosong?           | `isEmpty`                                                      |
-| Total unit                  | `totalQuantity`                                                |
-| Total harga (Rupiah, `int`) | `totalPrice`                                                   |
+| Kebutuhan layar             | Fungsi atau properti                                                |
+| --------------------------- | ------------------------------------------------------------------- |
+| Muat keranjang tersimpan    | `await load()`                                                      |
+| Tambah item                 | `await add(item)`; kalau `key` sama, jumlahnya ditambah             |
+| Ubah jumlah                 | `await updateQuantity(key, jumlah)`; jumlah ≤ 0 menghapus item      |
+| Ubah tanggal                | `await updateDate(key, tanggal)`; ditolak kalau tanggal sudah lewat |
+| Hapus item                  | `await remove(key)`                                                 |
+| Kosongkan keranjang         | `await clear()`                                                     |
+| Daftar item                 | `items` (tidak bisa diubah langsung)                                |
+| Keranjang kosong?           | `isEmpty`                                                           |
+| Total unit                  | `totalQuantity`                                                     |
+| Total harga (Rupiah, `int`) | `totalPrice`                                                        |
 
-`CartItem` punya `id`, `type` (`CartItemType.destination`, `transport`, atau `accommodation`), `name`, `unitPrice` (Rupiah), dan `quantity` (default 1). `key` berbentuk `tipe:id`, jadi id yang sama boleh ada di tipe berbeda. Gunakan `key` untuk `updateQuantity` dan `remove`.
+`add`, `updateQuantity`, dan `updateDate` mengembalikan `String?`: pesan error kalau ditolak (jumlah melebihi kapasitas atau tanggal sudah lewat), atau `null` kalau berhasil. Tampilkan pesannya ke pengguna, misalnya lewat `SnackBar`.
+
+`CartItem` punya `id`, `type` (`CartItemType.destination`, `transport`, atau `accommodation`), `name`, `unitPrice` (Rupiah), `quantity` (default 1), `date` (tanggal kunjungan, check-in, atau keberangkatan; boleh kosong), dan `capacity` (batas jumlah maksimal; boleh kosong, artinya tanpa batas). `key` berbentuk `tipe:id`, jadi id yang sama boleh ada di tipe berbeda. Gunakan `key` untuk `updateQuantity`, `updateDate`, dan `remove`.
 
 ```dart
 final cart = CartController();
 await cart.load();
 
-await cart.add(const CartItem(
+final error = await cart.add(CartItem(
   id: 'stay-1',
   type: CartItemType.accommodation,
   name: 'Homestay contoh',
   unitPrice: 250000,
+  quantity: 2,
+  capacity: 4,
+  date: DateTime(2026, 12, 20),
 ));
+if (error != null) {
+  // tampilkan pesan error ke pengguna
+}
+
+// Ubah tanggal item yang sudah ada:
+await cart.updateDate('accommodation:stay-1', DateTime(2026, 12, 25));
 
 // Di widget, layar ikut diperbarui saat keranjang berubah:
 ListenableBuilder(
@@ -90,6 +102,6 @@ Kesalahan dari server dilempar sebagai `TripApiException` (punya `code` dan `mes
 ### Catatan
 
 - Hasil `nearbyDestinations` **tidak membawa harga**. Harga untuk `CartItem.unitPrice` harus diambil dari sumber lain (data tiket atau paket).
-- Data penginapan dan kendaraan di `MockTripApi` hanya contoh bentuk, berisi `id`, `name`, `price`, dan `capacity`. Sesuaikan setelah respons endpoint #21 disepakati.
-- Keranjang belum menyimpan tanggal kunjungan dan belum memvalidasi kapasitas (pekerjaan lanjutan).
+- Data penginapan dan kendaraan di `MockTripApi` hanya contoh bentuk, berisi `id`, `name`, `price`, dan `capacity`. Sesuaikan setelah respons endpoint #21 disepakati. Nilai `capacity` untuk `CartItem` diisi dari data ini.
+- Tanggal yang sudah lewat ditolak, dengan hari ini dihitung dari jam perangkat.
 - Jalankan tes: `flutter test` dari folder `apps/mobile`.
