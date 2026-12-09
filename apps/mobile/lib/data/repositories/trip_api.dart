@@ -1,5 +1,7 @@
 import '../../domain/models/cart_item.dart';
+import '../../domain/models/destination_search.dart';
 import '../../domain/models/nearby_destination.dart';
+import '../../domain/models/proximity.dart';
 
 class TripApiException implements Exception {
   final String code;
@@ -11,6 +13,7 @@ class TripApiException implements Exception {
 }
 
 abstract class TripApi {
+  /// GET /api/v1/destinations/nearby (Squad 1 Sprint 2).
   Future<List<NearbyDestination>> nearbyDestinations(
     double lat,
     double lng, {
@@ -18,10 +21,25 @@ abstract class TripApi {
     int limit = 20,
   });
 
-  // Bentuk respons dua fungsi ini belum disepakati (menunggu #21).
-  Future<List<Map<String, dynamic>>> nearbyStays(double lat, double lng);
-  Future<List<Map<String, dynamic>>> nearbyTransport(double lat, double lng);
+  /// GET /api/v1/destinations/search (Squad 1 Sprint 4): destinasi + paket + skor.
+  Future<SearchPage> searchDestinations(
+    String query, {
+    int page = 1,
+    int limit = 20,
+    bool onlyWithPackages = false,
+  });
 
-  /// Mengembalikan kode booking.
+  /// GET /api/v1/destinations/{id|slug}/proximity (Squad 1 Sprint 5, #21):
+  /// penginapan dan transportasi terdekat dari satu destinasi.
+  Future<ProximityResult> proximity(
+    String destinationIdOrSlug, {
+    int radiusM = 5000,
+    int limit = 10,
+    String type = 'all', // all | accommodation | transport
+    String? accommodationType,
+    String? vehicleType,
+  });
+
+  /// Mengembalikan kode booking. Belum ada endpoint.
   Future<String> createBooking(List<CartItem> items);
 }

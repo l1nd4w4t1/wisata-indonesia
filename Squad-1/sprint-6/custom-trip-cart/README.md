@@ -13,10 +13,11 @@ Folder ini berisi dokumentasi sprint. Panduan pemakaian kode ada di `apps/mobile
 ## Status
 
 | Hal                                                  | Status                        |
-| ---------------------------------------------------- | ----------------------------- |
+| ---------------------------------------------------- | ----------------------------- | --------------------------------------------------------- |
 | `CartController` dan `CartItem`                      | Selesai, sudah di `main`      |
 | `nearbyDestinations` (`/api/v1/destinations/nearby`) | Nyata                         |
-| `nearbyStays`, `nearbyTransport`                     | Tiruan, menunggu endpoint #21 |
+| `searchDestinations` (`/api/v1/destinations/search`) | Klien sesuai kontrak Sprint 4 |
+| `proximity` (`/api/v1/destinations/{id               | slug}/proximity`)             | Klien sesuai kontrak #21, server belum di `main` (tiruan) |
 | `createBooking`                                      | Tiruan, belum ada endpoint    |
 | Layar telusur, penginapan dan kendaraan, keranjang, checkout | Selesai, memakai data tiruan |
 | Pencarian destinasi di layar telusur                 | Tiruan (`MockDestinationSearch`), menunggu `searchDestinations` di `TripApi` |
@@ -29,4 +30,5 @@ Folder ini berisi dokumentasi sprint. Panduan pemakaian kode ada di `apps/mobile
 ## Batasan yang diketahui
 
 - Hasil `nearbyDestinations` tidak membawa harga, jadi `unitPrice` harus diambil dari sumber lain.
-- Bentuk respons penginapan dan kendaraan belum ditetapkan, jadi `MockTripApi` hanya contoh bentuk.
+- Server proximity (#21) belum ada di `main`, jadi penginapan dan kendaraan memakai data tiruan.
+- Subtotal penginapan belum menghitung jumlah malam, dan kendaraan belum membedakan harga per hari dan per perjalanan.

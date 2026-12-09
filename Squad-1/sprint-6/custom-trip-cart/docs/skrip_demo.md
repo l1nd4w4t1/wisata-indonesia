@@ -5,7 +5,11 @@
 1. Branch `main` terbaru: `git pull upstream main`.
 2. Dari `apps/mobile`: `flutter pub get`, `flutter analyze`, `flutter test`. Semuanya harus bersih.
 3. Jalankan aplikasi di perangkat atau emulator: `flutter run` (untuk Windows, nyalakan Developer Mode dulu).
+<<<<<<< HEAD
 4. Mode data: tiruan (`MockTripApi` dan `MockDestinationSearch`, sudah dipakai di `main.dart`).
+=======
+4. Mode data: tiruan (`MockTripApi`), bentuknya mengikuti respons API asli. Server proximity (#21) dan pemesanan belum ada di `main`.
+>>>>>>> origin/main
 5. Keranjang kosong sebelum mulai (hapus data aplikasi atau tekan kosongkan).
 
 ## Skenario
@@ -30,9 +34,14 @@
 
 ## Hal yang perlu disampaikan ke PO
 
+<<<<<<< HEAD
 - Pencarian destinasi di layar telusur memakai data tiruan karena `TripApi` belum punya fungsi pencarian.
 - Harga tiket destinasi memakai angka tetap Rp 25.000 karena hasil pencarian tidak membawa harga tiket.
 - Penginapan, kendaraan, dan pemesanan memakai data tiruan karena endpoint #21 belum tersedia.
+=======
+- Klien API sudah mengikuti kontrak nyata: destinasi terdekat (Sprint 2), pencarian dengan paket dan skor (Sprint 4), dan penginapan serta kendaraan terdekat (#21).
+- Demo memakai data tiruan karena server proximity belum tersedia di `main`.
+>>>>>>> origin/main
 - Pemesanan belum benar-benar tersimpan di server.
 
 ## Rencana cadangan
