@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Komisi - Test & Run</title>
+</head>
+<body>
+  <h1>Backend Komisi Platform (Issue #25 - Bagian A Michael)</h1>
+  <p>Backend berjalan di <code>http://localhost:3001</code></p>
+  <h3>Endpoint yang tersedia:</h3>
+  <ul>
+    <li><code>GET /health</code> - Cek status server</li>
+    <li><code>POST /api/v1/commissions/record</code> - Catat komisi baru</li>
+    <li><code>GET /api/v1/commissions</code> - Daftar komisi (dengan filter)</li>
+  </ul>
+  <h3>Cara menjalankan:</h3>
+  <ol>
+    <li>Masuk ke folder <code>backend</code></li>
+    <li>Jalankan <code>npm install</code></li>
+    <li>Jalankan <code>npm start</code></li>
+    <li>Jalankan uji unit: <code>npm test</code></li>
+  </ol>
+  <h3>Contoh payload POST:</h3>
+  <pre>{"transaction_id": "txn-001", "partner_id": "mitra-01", "amount": 1000000, "commission_pct": 10}</pre>
+</body>
+</html>
