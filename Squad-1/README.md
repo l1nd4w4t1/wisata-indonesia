@@ -8,3 +8,4 @@ Folder untuk seluruh pekerjaan Squad 1.
 - [sprint-2](sprint-2/): basis pengetahuan DSS validasi entri destinasi
 - [sprint-3](sprint-3/): data mining destinasi terverifikasi
 - [sprint-4](sprint-4/): model k-NN rekomendasi destinasi dan paket wisata
+- [sprint-5](sprint-5/): Custom Trip Builder di aplikasi mobile (keranjang multi-item, Issue #26); kodenya di `apps/mobile/`
