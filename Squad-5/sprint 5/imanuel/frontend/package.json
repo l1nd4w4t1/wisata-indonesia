@@ -1,0 +1,10 @@
+{
+  "name": "payout-dashboard",
+  "version": "1.0.0",
+  "description": "Frontend dasbor payout komisi Issue #25 Komponen Payout & Dasbor",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve ."
+  },
+  "dependencies": {}
+}
