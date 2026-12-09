@@ -5,7 +5,7 @@
 1. Branch `main` terbaru: `git pull upstream main`.
 2. Dari `apps/mobile`: `flutter pub get`, `flutter analyze`, `flutter test`. Semuanya harus bersih.
 3. Jalankan aplikasi di perangkat atau emulator: `flutter run` (untuk Windows, nyalakan Developer Mode dulu).
-4. Mode data: [ISI: tiruan (`MockTripApi`) atau server sungguhan (`HttpTripApi`, alamat: ...)].
+4. Mode data: tiruan (`MockTripApi`), bentuknya mengikuti respons API asli. Server proximity (#21) dan pemesanan belum ada di `main`.
 5. Keranjang kosong sebelum mulai (hapus data aplikasi atau tekan kosongkan).
 
 ## Skenario
@@ -29,8 +29,8 @@
 
 ## Hal yang perlu disampaikan ke PO
 
-- Destinasi terdekat memakai endpoint nyata dari Squad 1 Sprint 2.
-- Penginapan, kendaraan, dan pemesanan memakai data tiruan karena endpoint #21 belum tersedia.
+- Klien API sudah mengikuti kontrak nyata: destinasi terdekat (Sprint 2), pencarian dengan paket dan skor (Sprint 4), dan penginapan serta kendaraan terdekat (#21).
+- Demo memakai data tiruan karena server proximity belum tersedia di `main`.
 - Pemesanan belum benar-benar tersimpan di server.
 
 ## Rencana cadangan
