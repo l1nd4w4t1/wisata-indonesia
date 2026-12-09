@@ -1,0 +1,10 @@
+{
+  "name": "commissions-frontend",
+  "version": "1.0.0",
+  "description": "Frontend laporan komisi platform Issue #25 Bagian A Michael",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve ."
+  },
+  "dependencies": {}
+}

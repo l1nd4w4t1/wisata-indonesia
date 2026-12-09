@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Payout - Test & Run</title>
+</head>
+<body>
+  <h1>Backend Payout Komisi (Issue #25 - Komponen Payout & Dasbor)</h1>
+  <p>Backend berjalan di <code>http://localhost:3002</code></p>
+  <h3>Endpoint yang tersedia:</h3>
+  <ul>
+    <li><code>GET /health</code> - Cek status server</li>
+    <li><code>GET /api/v1/commissions/summary</code> - Ringkasan komisi terkumpul, pending, sudah dibayar</li>
+    <li><code>POST /api/v1/payouts/process</code> - Proses pencairan komisi pending</li>
+  </ul>
+  <h3>Cara menjalankan:</h3>
+  <ol>
+    <li>Masuk ke folder <code>backend</code></li>
+    <li>Jalankan <code>npm install</code></li>
+    <li>Jalankan <code>npm start</code></li>
+    <li>Jalankan uji unit: <code>npm test</code></li>
+  </ol>
+  <h3>Contoh payload POST:</h3>
+  <pre>{"commission_id": "c1", "partner_id": "mitra-01"}</pre>
+  <p><strong>Catatan:</strong> Backend ini menggunakan in-memory storage. Data komisi harus diisi melalui integrasi dengan komponen backend ledger (port 3001) atau database sebelum payout dapat diproses.</p>
+</body>
+</html>

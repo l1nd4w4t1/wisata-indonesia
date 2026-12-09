@@ -20,6 +20,24 @@ Folder ini berisi dokumentasi sprint. Panduan pemakaian kode ada di `apps/mobile
 | `proximity` (`/api/v1/destinations/{id               atau slug}/proximity`) | Klien sesuai kontrak #21, server belum di `main` (tiruan) |
 | `createBooking`                                                             | Tiruan, belum ada endpoint                                |
 | Layar [ODA: status]                                                         | [ODA: isi]                                                |
+=======
+| Bagian          | Pemegang | Isi                                                                                                                                                                                                                               |
+| --------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Logika dan data | Linda    | Proyek Flutter, model `CartItem`, `CartController` (tambah, ubah jumlah dan tanggal, hapus, total harga, validasi kapasitas, simpan lokal), klien API `TripApi` (nearby destinasi nyata, sisanya tiruan), unit test, README setup |
+| Tampilan        | Oda      | Layar telusur destinasi (cari, rating, paket), penginapan dan kendaraan terdekat dari destinasi terpilih, keranjang (dikelompokkan per jenis), ringkasan checkout, navigasi, tema, widget test                                                                                               |
+
+## Status
+
+| Hal                                                  | Status                        |
+| ---------------------------------------------------- | ----------------------------- | --------------------------------------------------------- |
+| `CartController` dan `CartItem`                      | Selesai, sudah di `main`      |
+| `nearbyDestinations` (`/api/v1/destinations/nearby`) | Nyata                         |
+| `searchDestinations` (`/api/v1/destinations/search`) | Klien sesuai kontrak Sprint 4 |
+| `proximity` (`/api/v1/destinations/{id               | slug}/proximity`)             | Klien sesuai kontrak #21, server belum di `main` (tiruan) |
+| `createBooking`                                      | Tiruan, belum ada endpoint    |
+| Layar telusur, penginapan dan kendaraan, keranjang, checkout | Selesai, memakai data tiruan |
+| Pencarian destinasi di layar telusur                 | Tiruan (`MockDestinationSearch`), menunggu `searchDestinations` di `TripApi` |
+
 
 ## Dokumen
 

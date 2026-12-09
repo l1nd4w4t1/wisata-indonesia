@@ -12,7 +12,12 @@ Kode ada di `apps/mobile/` (Linda: logika dan data, Oda: tampilan). Dokumentasi:
 
 **Tampilan** (Oda)
 
-- [ODA: ringkasan layar yang sudah jadi]
+- Layar telusur destinasi: kolom pencarian, hasil (nama, rating, paket), tombol tambah tiket ke keranjang, keadaan loading, kosong, dan error.
+- Penginapan dan kendaraan terdekat dari destinasi yang dipilih: jarak, harga, kapasitas, tombol tambah (tanggal dipilih saat menambah).
+- Keranjang: item dikelompokkan per jenis, ubah jumlah dan tanggal, hapus, ringkasan total, pesan peringatan dari validasi controller.
+- Ringkasan checkout dengan tombol pesan yang memanggil `createBooking`, lalu keranjang dikosongkan.
+- Navigasi bawah (Telusur, Keranjang), tema Material 3, widget test di `apps/mobile/test/trip_screens_test.dart`.
+- Pencarian memakai `MockDestinationSearch` sementara, sampai `TripApi` punya fungsi pencarian.
 
 **Belum selesai**
 
