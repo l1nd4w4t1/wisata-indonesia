@@ -1,0 +1,87 @@
+{
+  "data": {
+    "destination": {
+      "id": "46c63a4b-eaa4-4e6f-8c8f-dd7199d3f06f",
+      "name": "Tugu Yogyakarta",
+      "slug": "tugu-yogyakarta",
+      "latitude": -7.78278,
+      "longitude": 110.36708
+    },
+    "accommodations": [
+      {
+        "id": "d815b799-6695-4ad4-9a7f-33ab92164ee1",
+        "name": "[DEMO] Hotel Tugu Plaza",
+        "accommodation_type": "Hotel",
+        "address": "Jl. Margo Utomo, Yogyakarta",
+        "latitude": -7.7835,
+        "longitude": 110.3675,
+        "distance_m": 92.5,
+        "min_price": null,
+        "rooms_available": 0,
+        "room_types": 1,
+        "available": false
+      },
+      {
+        "id": "1f438bf7-aa98-4c49-866c-35a6372e81b8",
+        "name": "[DEMO] Homestay Malioboro",
+        "accommodation_type": "Homestay",
+        "address": "Jl. Pasar Kembang, Yogyakarta",
+        "latitude": -7.7915,
+        "longitude": 110.3668,
+        "distance_m": 970.1,
+        "min_price": 250000,
+        "rooms_available": 4,
+        "room_types": 2,
+        "available": true
+      }
+    ],
+    "transports": [
+      {
+        "id": "97a69fd5-329d-46ba-a348-378dd15314c3",
+        "service_name": "[DEMO] Rental Mobil Tugu",
+        "vehicle_type": "Mobil",
+        "rental_scheme": "with_driver",
+        "capacity": 6,
+        "base_price": 600000,
+        "price_unit": "per_day",
+        "address": "Jl. Pangeran Mangkubumi, Yogyakarta",
+        "latitude": -7.784,
+        "longitude": 110.369,
+        "distance_m": 251.3
+      },
+      {
+        "id": "fff2c618-1439-42c7-b84c-4091400ce7cd",
+        "service_name": "[DEMO] Rental Motor Malioboro",
+        "vehicle_type": "Motor",
+        "rental_scheme": "without_driver",
+        "capacity": 2,
+        "base_price": 75000,
+        "price_unit": "per_day",
+        "address": "Jl. Malioboro, Yogyakarta",
+        "latitude": -7.79,
+        "longitude": 110.366,
+        "distance_m": 811.6
+      },
+      {
+        "id": "4abd2bc5-3a99-4bad-98b2-ce27504df097",
+        "service_name": "[DEMO] Bus Pariwisata Yogyakarta",
+        "vehicle_type": "Bus",
+        "rental_scheme": "with_driver",
+        "capacity": 30,
+        "base_price": 1500000,
+        "price_unit": "per_trip",
+        "address": "Jl. Kyai Mojo, Yogyakarta",
+        "latitude": -7.801,
+        "longitude": 110.365,
+        "distance_m": 2038.9
+      }
+    ]
+  },
+  "meta": {
+    "radius_m": 5000,
+    "limit_per_type": 10,
+    "type": "all",
+    "accommodation_count": 2,
+    "transport_count": 3
+  }
+}
