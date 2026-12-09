@@ -101,7 +101,7 @@ Kesalahan dari server dilempar sebagai `TripApiException` (punya `code` dan `mes
 
 ### Catatan
 
-- Hasil `nearbyDestinations` **tidak membawa harga**.Hasil nearbyDestinations tidak membawa harga. Harga paket ada di hasil pencarian (base_price), harga penginapan dan kendaraan ada di hasil proximity (min_price, base_price).
-- Data penginapan dan kendaraan di `MockTripApi` hanya contoh bentuk, berisi `id`, `name`, `price`, dan `capacity`. Sesuaikan setelah respons endpoint #21 disepakati. Nilai `capacity` untuk `CartItem` diisi dari data ini.
+- Hasil `nearbyDestinations` **tidak membawa harga**. Harga paket ada di hasil pencarian (base_price), harga penginapan dan kendaraan ada di hasil proximity (min_price, base_price).
+- `Accommodation` dan `TransportService` bertipe. Sesuaikan setelah respons endpoint #21 disepakati. Nilai `capacity` untuk `CartItem` diisi dari data ini.
 - Tanggal yang sudah lewat ditolak, dengan hari ini dihitung dari jam perangkat.
 - Jalankan tes: `flutter test` dari folder `apps/mobile`.

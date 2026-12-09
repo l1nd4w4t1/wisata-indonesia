@@ -1,6 +1,6 @@
 **Sprint 6 · Squad 1 · Issue #26: Antarmuka Custom Trip Builder (Multi-Item Cart di Flutter)**
 
-Kode ada di `apps/mobile/` (Linda: logika dan data, Oda: tampilan). Dokumentasi: `Squad-1/sprint-6/`.
+Kode ada di `apps/mobile/` (Linda: logika dan data, Oda: tampilan). Dokumentasi: `Squad-1/sprint-6/custom-trip-cart/`.
 
 **Logika dan data** (Linda)
 
@@ -8,7 +8,7 @@ Kode ada di `apps/mobile/` (Linda: logika dan data, Oda: tampilan). Dokumentasi:
 - `CartItem`: destinasi, transportasi, atau penginapan, dengan `quantity`, `date`, dan `capacity` (dua yang terakhir opsional).
 - `CartController`: tambah item, ubah jumlah, ubah tanggal, hapus, kosongkan, total harga dan total unit, tersimpan di perangkat. Jumlah melebihi kapasitas dan tanggal yang sudah lewat ditolak dengan pesan error.
 - `TripApi`: `nearbyDestinations` memanggil `/api/v1/destinations/nearby` (Squad-1 Sprint 2). `searchDestinations` memanggil `/api/v1/destinations/search` (Squad-1 Sprint 4: destinasi, paket, skor). `proximity` memanggil `/api/v1/destinations/{id|slug}/proximity` (Squad-1 Sprint 5, #21) dan mengembalikan penginapan dan transportasi bertipe. Server proximity belum ada di `main`, jadi `proximity` baru diuji dengan data tiruan (`MockTripApi`) dan contoh respons dari repo. `createBooking` masih tiruan karena belum ada endpoint.
-- Unit test: `apps/mobile/test/` (3 tes lulus), dan `flutter analyze` tanpa isu.
+- Unit test: `apps/mobile/test/` (22 tes lulus), dan `flutter analyze` tanpa isu.
 
 **Tampilan** (Oda)
 
