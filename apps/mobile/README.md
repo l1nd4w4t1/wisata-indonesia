@@ -5,17 +5,17 @@ Dikelola bersama oleh Squad 1, Squad 2, Squad 3, dan Squad 4.
 
 ## Setup (Squad 1, Issue #26)
 
-Prasyarat: Flutter SDK stabil (cek dengan `flutter --version`).
+Prerequisite: stable Flutter SDK (check with `flutter --version`).
 
     cd apps/mobile
     flutter pub get
     flutter analyze
     flutter test
 
-Struktur yang sudah ada:
+Current structure:
 
-- lib/domain/models/cart_item.dart: model item keranjang
-- lib/ui/features/cart/view_models/cart_controller.dart: state keranjang (tambah, ubah jumlah, hapus, total, simpan lokal)
-- test/cart_controller_test.dart: unit test keranjang
+- `lib/domain/models/cart_item.dart`: cart item model
+- `lib/ui/features/cart/view_models/cart_controller.dart`: cart state (add, change quantity, remove, total, local storage)
+- `test/cart_controller_test.dart`: unit tests for the cart
 
-Catatan: klien API masih memakai data tiruan sampai endpoint penginapan dan transportasi (#21) tersedia.
+Note: the API client is not built yet. It waits for the accommodation and transport endpoints (#21), so mock data is used for now.
