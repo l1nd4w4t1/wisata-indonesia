@@ -74,7 +74,7 @@ void main() {
     await tester.tap(find.text('Jalan Malioboro'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Homestay contoh'), findsOneWidget);
+    expect(find.text('[DEMO] Homestay Malioboro'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.add_shopping_cart).first);
     await tester.pumpAndSettle();
     await _confirmDate(tester);
@@ -83,7 +83,7 @@ void main() {
     await tester.pumpAndSettle();
     await _openCartTab(tester);
     expect(find.text('Penginapan'), findsOneWidget); // judul kelompok
-    expect(find.text('Homestay contoh'), findsOneWidget);
+    expect(find.text('[DEMO] Homestay Malioboro'), findsOneWidget);
   });
 
   testWidgets('jumlah melebihi kapasitas ditolak dengan pesan', (tester) async {
@@ -97,11 +97,12 @@ void main() {
     await tester.pumpAndSettle();
     await _openCartTab(tester);
 
-    // Kapasitas homestay contoh = 2. Tambah dua kali: 1 -> 2 -> ditolak.
-    await tester.tap(find.byTooltip('Tambah'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Tambah'));
-    await tester.pumpAndSettle();
+    // Kamar tersedia di homestay tiruan = 4. Mulai dari 1: tambah 3 kali
+    // sampai 4, lalu tambah sekali lagi -> ditolak.
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.byTooltip('Tambah'));
+      await tester.pumpAndSettle();
+    }
     expect(find.textContaining('melebihi kapasitas'), findsOneWidget);
   });
 
