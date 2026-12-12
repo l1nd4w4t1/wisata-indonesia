@@ -5,43 +5,34 @@
 1. Branch `main` terbaru: `git pull upstream main`.
 2. Dari `apps/mobile`: `flutter pub get`, `flutter analyze`, `flutter test`. Semuanya harus bersih.
 3. Jalankan aplikasi di perangkat atau emulator: `flutter run` (untuk Windows, nyalakan Developer Mode dulu).
-<<<<<<< HEAD
-4. Mode data: tiruan (`MockTripApi` dan `MockDestinationSearch`, sudah dipakai di `main.dart`).
-=======
-4. Mode data: tiruan (`MockTripApi`), bentuknya mengikuti respons API asli. Server proximity (#21) dan pemesanan belum ada di `main`.
->>>>>>> origin/main
+4. Mode data: tiruan (`MockTripApi` dan `MockDestinationSearch`, sudah dipakai di `main.dart`), bentuknya mengikuti respons API asli. Server proximity (#21) sudah ada di `main` tetapi belum disambungkan ke aplikasi, dan pemesanan belum punya endpoint.
 5. Keranjang kosong sebelum mulai (hapus data aplikasi atau tekan kosongkan).
 
 ## Skenario
 
-| No  | Langkah                                                    | Yang ditunjukkan                                   |
-| --- | ---------------------------------------------------------- | -------------------------------------------------- |
-| 1   | Buka tab Telusur                                           | Daftar destinasi dengan rating dan paket           |
-| 2   | Ketik "prambanan" di kolom cari                            | Hasil tersaring                                    |
-| 3   | Tekan tombol keranjang di satu destinasi, pilih tanggal    | Tiket masuk keranjang (SnackBar)                   |
-| 4   | Ketuk kartu destinasi, buka tab Penginapan, tambahkan satu | Jarak, harga, kapasitas; item bertipe penginapan   |
-| 5   | Buka tab Kendaraan, tambahkan satu                         | Item bertipe transportasi                          |
-| 6   | Kembali, buka tab Keranjang                                | Tiga item dikelompokkan per jenis, total harga dan unit |
-| 7   | Ubah jumlah satu item                                      | Subtotal dan total ikut berubah                    |
-| 8   | Ubah tanggal satu item                                     | Tanggal berubah                                    |
-| 9   | Tambah jumlah penginapan melebihi 2                        | Ditolak dengan pesan kapasitas                     |
-| 10  | Ubah tanggal item ke tanggal yang sudah lewat              | Ditolak dengan pesan error                         |
-| 11  | Hapus satu item                                            | Total berkurang                                    |
-| 12  | Tutup lalu buka lagi aplikasi                              | Keranjang masih ada (tersimpan lokal)              |
-| 13  | Tekan Checkout, lalu Pesan sekarang                        | Ringkasan item dan total, kode booking `NGO-MOCK-0001` |
-| 14  | (Opsional) Ketik "error" di kolom cari                     | Keadaan error dan tombol Coba lagi                 |
-
+| No  | Langkah                                                                             | Yang ditunjukkan                                        |
+| --- | ----------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 1   | Buka tab Telusur                                                                    | Daftar destinasi dengan rating dan paket                |
+| 2   | Ketik "prambanan" di kolom cari                                                     | Hasil tersaring                                         |
+| 3   | Tekan tombol keranjang di satu destinasi, pilih tanggal                             | Tiket masuk keranjang (SnackBar)                        |
+| 4   | Ketuk kartu destinasi, buka tab Penginapan, tambahkan satu                          | Jarak, harga, kapasitas; item bertipe penginapan        |
+| 5   | Buka tab Kendaraan, tambahkan satu                                                  | Item bertipe transportasi                               |
+| 6   | Kembali, buka tab Keranjang                                                         | Tiga item dikelompokkan per jenis, total harga dan unit |
+| 7   | Ubah jumlah satu item                                                               | Subtotal dan total ikut berubah                         |
+| 8   | Ubah tanggal satu item                                                              | Tanggal berubah                                         |
+| 9   | Tekan + pada penginapan sampai melebihi 4 kamar (percobaan ke-4 dari jumlah awal 1) | Ditolak dengan pesan kapasitas                          |
+| 10  | Ubah tanggal item ke tanggal yang sudah lewat                                       | Ditolak dengan pesan error                              |
+| 11  | Hapus satu item                                                                     | Total berkurang                                         |
+| 12  | Tutup lalu buka lagi aplikasi                                                       | Keranjang masih ada (tersimpan lokal)                   |
+| 13  | Tekan Checkout, lalu Pesan sekarang                                                 | Ringkasan item dan total, kode booking `NGO-MOCK-0001`  |
+| 14  | (Opsional) Ketik "error" di kolom cari                                              | Keadaan error dan tombol Coba lagi                      |
 
 ## Hal yang perlu disampaikan ke PO
 
-<<<<<<< HEAD
-- Pencarian destinasi di layar telusur memakai data tiruan karena `TripApi` belum punya fungsi pencarian.
+- Pencarian destinasi di layar telusur memakai data tiruan (`MockDestinationSearch`).
 - Harga tiket destinasi memakai angka tetap Rp 25.000 karena hasil pencarian tidak membawa harga tiket.
-- Penginapan, kendaraan, dan pemesanan memakai data tiruan karena endpoint #21 belum tersedia.
-=======
-- Klien API sudah mengikuti kontrak nyata: destinasi terdekat (Sprint 2), pencarian dengan paket dan skor (Sprint 4), dan penginapan serta kendaraan terdekat (#21).
-- Demo memakai data tiruan karena server proximity belum tersedia di `main`.
->>>>>>> origin/main
+- Penginapan, kendaraan, dan pemesanan memakai data tiruan. Server proximity (#21) sudah tersedia, tetapi penyambungannya ke aplikasi belum dikerjakan.
+- Subtotal belum menghitung jumlah malam (penginapan) atau hari (kendaraan).
 - Pemesanan belum benar-benar tersimpan di server.
 
 ## Rencana cadangan

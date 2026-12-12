@@ -17,11 +17,11 @@ Kode ada di `apps/mobile/` (Linda: logika dan data, Oda: tampilan). Dokumentasi:
 - Keranjang: item dikelompokkan per jenis, ubah jumlah dan tanggal, hapus, ringkasan total, pesan peringatan dari validasi controller.
 - Ringkasan checkout dengan tombol pesan yang memanggil `createBooking`, lalu keranjang dikosongkan.
 - Navigasi bawah (Telusur, Keranjang), tema Material 3, widget test di `apps/mobile/test/trip_screens_test.dart`.
-- Pencarian memakai `MockDestinationSearch` sementara, sampai `TripApi` punya fungsi pencarian.
+- Pencarian di layar telusur masih memakai `MockDestinationSearch`. `TripApi.searchDestinations` sudah tersedia, tetapi belum disambungkan ke layar telusur.
 
 **Belum selesai**
 
-- Server proximity (#21) belum ada di `main`, jadi penginapan dan kendaraan terdekat memakai data tiruan. Klien sudah mengikuti kontrak dan contoh respons #21.
+- Server proximity (#21) sudah ada di `main`, tetapi aplikasi belum disambungkan ke server (masih `MockTripApi`), jadi penginapan dan kendaraan terdekat memakai data tiruan. Klien sudah mengikuti kontrak dan cocok dengan respons server.
 - Pemetaan penginapan, kendaraan, dan paket ke `CartItem` menunggu kesepakatan dengan Oda (jumlah malam dan satuan harga per hari atau per perjalanan belum dihitung).
 - Hasil destinasi terdekat tidak membawa harga, jadi harga item perlu diambil dari sumber lain.
 
