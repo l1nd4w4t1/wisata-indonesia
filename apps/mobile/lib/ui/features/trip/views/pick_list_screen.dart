@@ -65,8 +65,10 @@ class _PickListScreenState extends State<PickListScreen> {
 
   Future<List<TripOption>> _load() async {
     if (widget.type == CartItemType.accommodation) {
-      final r = await widget.api
-          .proximity(widget.destinationId, type: 'accommodation');
+      final r = await widget.api.proximity(
+        widget.destinationId,
+        type: 'accommodation',
+      );
       final options = r.accommodations.map(_fromStay).toList();
       // Yang tersedia di atas, yang habis di bawah.
       return [
@@ -74,8 +76,10 @@ class _PickListScreenState extends State<PickListScreen> {
         ...options.where((o) => !o.available),
       ];
     }
-    final r =
-        await widget.api.proximity(widget.destinationId, type: 'transport');
+    final r = await widget.api.proximity(
+      widget.destinationId,
+      type: 'transport',
+    );
     return r.transports.map(_fromTransport).toList();
   }
 
@@ -100,6 +104,7 @@ class _PickListScreenState extends State<PickListScreen> {
 
   TripOption _fromTransport(TransportService t) {
     final unit = switch (t.priceUnit) {
+      'per_hour' => ' / jam',
       'per_day' => ' / hari',
       'per_trip' => ' / perjalanan',
       _ => '',
@@ -107,6 +112,7 @@ class _PickListScreenState extends State<PickListScreen> {
     final scheme = switch (t.rentalScheme) {
       'with_driver' => 'dengan sopir',
       'without_driver' => 'tanpa sopir',
+      'per_route' => 'per rute',
       _ => t.rentalScheme,
     };
     return TripOption(
@@ -171,17 +177,17 @@ class _PickListScreenState extends State<PickListScreen> {
                 onPressed: !o.available
                     ? null
                     : () => pickDateAndAdd(
-                          context,
-                          widget.cart,
-                          (date) => CartItem(
-                            id: o.id,
-                            type: o.type,
-                            name: o.name,
-                            unitPrice: o.price,
-                            capacity: o.capacity,
-                            date: date,
-                          ),
+                        context,
+                        widget.cart,
+                        (date) => CartItem(
+                          id: o.id,
+                          type: o.type,
+                          name: o.name,
+                          unitPrice: o.price,
+                          capacity: o.capacity,
+                          date: date,
                         ),
+                      ),
               ),
             );
           },
